@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Data Pegawai — Kantor Kejaksaan{% endblock %}
+
+{% block content %}
+<section class="stats">
+  <div class="stat-card">
+    <div class="label">Total Pegawai Terdaftar</div>
+    <div class="value">{{ total_pegawai }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Pegawai Aktif</div>
+    <div class="value">{{ total_aktif }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Pejabat / Jaksa Fungsional</div>
+    <div class="value">{{ total_jaksa }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Ditampilkan</div>
+    <div class="value">{{ pegawai_list|length }}</div>
+  </div>
+</section>
+
+<form class="filter-box" method="get" action="{{ url_for('index') }}">
+  <input
+    type="text"
+    name="q"
+    value="{{ q }}"
+    placeholder="Cari nama, NIP, atau jabatan..."
+    aria-label="Cari nama, NIP, atau jabatan"
+  >
+  <select name="bidang" aria-label="Filter bidang">
+    <option value="">Semua Bidang</option>
+    {% for b in daftar_bidang %}
+      <option value="{{ b }}" {% if b == bidang_terpilih %}selected{% endif %}>{{ b }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" aria-label="Filter status aktif">
+    <option value="">Semua Status</option>
+    <option value="Aktif" {% if status_terpilih == "Aktif" %}selected{% endif %}>Aktif</option>
+    <option value="Cuti" {% if status_terpilih == "Cuti" %}selected{% endif %}>Cuti</option>
+    <option value="Tugas Belajar" {% if status_terpilih == "Tugas Belajar" %}selected{% endif %}>Tugas Belajar</option>
+  </select>
+  <button class="btn btn-primary" type="submit">Filter</button>
+  <a class="btn" href="{{ url_for('index') }}">Reset</a>
+</form>
+
+<section class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>NIP</th>
+        <th>Nama Lengkap</th>
+        <th>Jabatan</th>
+        <th>Golongan</th>
+        <th>Bidang</th>
+        <th>Status</th>
+        <th>TMT</th>
+        <th>Kontak</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pegawai_list %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><code>{{ p.nip }}</code></td>
+          <td><strong>{{ p.nama_lengkap }}</strong></td>
+          <td>{{ p.jabatan }}</td>
+          <td>{{ p.golongan }}</td>
+          <td>{{ p.bidang }}</td>
+          <td><span class="badge">{{ p.status_pegawai }} · {{ p.status_aktif }}</span></td>
+          <td>{{ p.tmt }}</td>
+          <td>{{ p.no_hp }}<br><small>{{ p.email }}</small></td>
+          <td>
+            <div class="actions">
+              <a class="btn btn-sm" href="{{ url_for('edit_pegawai', pegawai_id=p.id) }}">Edit</a>
+              <form
+                method="post"
+                action="{{ url_for('hapus_pegawai', pegawai_id=p.id) }}"
+                data-confirm-delete="Yakin ingin menghapus data {{ p.nama_lengkap }}?"
+              >
+                <button class="btn btn-sm btn-danger" type="submit">Hapus</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="10" style="text-align: center; padding: 24px;">
+            Tidak ada data pegawai yang sesuai dengan filter.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
