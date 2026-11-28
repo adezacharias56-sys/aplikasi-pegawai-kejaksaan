@@ -1,0 +1,23 @@
+name: Cek Aplikasi SIMPEG
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  test-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pasang dependensi
+        run: pip install -r requirements.txt
+
+      - name: Uji impor aplikasi Flask
+        run: python -c "import app; print('OK')"
