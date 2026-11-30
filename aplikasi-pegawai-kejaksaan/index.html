@@ -12,14 +12,49 @@
       background: #071330;
       color: #f8fafc;
     }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(180deg, #163378 0%, #10265c 100%);
+      border: 1px solid #284b9e;
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+    }
+    .login-card p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .app-shell {
+      display: none;
+    }
+    .app-shell.active {
+      display: block;
+    }
     .topbar {
       background: linear-gradient(180deg, #163274 0%, #0d2152 100%);
       border-bottom: 1px solid #244594;
       padding: 20px 32px 18px;
     }
-    .topbar-inner {
+    .topbar-inner, .container {
       max-width: 1240px;
       margin: 0 auto;
+    }
+    .container {
+      margin: 22px auto 36px;
+      padding: 0 24px;
     }
     .header-row {
       display: flex;
@@ -42,7 +77,6 @@
       margin: 0 0 4px;
       font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.2px;
     }
     .brand p {
       margin: 0;
@@ -58,7 +92,6 @@
     .admin-label {
       color: #cbd5e1;
       font-size: 13px;
-      margin-right: 4px;
     }
     .btn {
       border: 1px solid #355cb8;
@@ -70,17 +103,13 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover {
-      background: #24479c;
-    }
+    .btn:hover { background: #24479c; }
     .btn-light {
       background: #eef4ff;
       color: #0b1d47;
       border-color: #eef4ff;
     }
-    .btn-light:hover {
-      background: #ffffff;
-    }
+    .btn-light:hover { background: #ffffff; }
     .nav-pills {
       display: flex;
       gap: 10px;
@@ -102,11 +131,6 @@
       color: #ffffff;
       border-color: #4f79d9;
     }
-    .container {
-      max-width: 1240px;
-      margin: 22px auto 36px;
-      padding: 0 24px;
-    }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(160px, 1fr));
@@ -124,13 +148,11 @@
       border: 1px solid #284b9e;
       border-radius: 12px;
       padding: 18px 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
     .stat-val {
       font-size: 26px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #ffffff;
     }
     .stat-lbl {
       font-size: 13px;
@@ -155,8 +177,6 @@
     .panel h2 {
       margin: 0 0 18px;
       font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
     }
     .bar-item {
       display: grid;
@@ -165,10 +185,6 @@
       gap: 14px;
       margin-bottom: 14px;
       font-size: 14px;
-    }
-    .bar-label {
-      color: #e2e8f0;
-      line-height: 1.3;
     }
     .bar-track {
       height: 7px;
@@ -180,12 +196,10 @@
       height: 100%;
       background: #f8fafc;
       border-radius: 999px;
-      transition: width 0.25s ease;
     }
     .bar-count {
       text-align: right;
       font-weight: 700;
-      color: #ffffff;
     }
     table {
       width: 100%;
@@ -197,44 +211,10 @@
       padding: 10px 8px;
       border-bottom: 1px solid #224087;
     }
-    th {
-      color: #93c5fd;
-      font-weight: 600;
-    }
-    .page-section {
-      display: none;
-    }
-    .page-section.active {
-      display: block;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 10, 26, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      background: #10265c;
-      border: 1px solid #355cb8;
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .modal-box h3 {
-      margin: 0 0 14px;
-      font-size: 18px;
-    }
-    .form-group {
-      margin-bottom: 12px;
-    }
+    th { color: #93c5fd; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    .form-group { margin-bottom: 12px; }
     .form-group label {
       display: block;
       font-size: 13px;
@@ -250,6 +230,25 @@
       color: #ffffff;
       font-size: 14px;
     }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 26, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #10265c;
+      border: 1px solid #355cb8;
+      border-radius: 12px;
+      padding: 22px;
+    }
     .modal-footer {
       display: flex;
       justify-content: flex-end;
@@ -259,127 +258,140 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="header-row">
-        <div class="brand">
-          <div class="brand-icon">⚖️</div>
-          <div>
-            <h1>Kepegawaian Kantor Kejaksaan Kupang</h1>
-            <p>Kelola data pegawai, bidang, absensi, dan penggajian Kejaksaan Negeri Kupang.</p>
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <h2>Masuk Aplikasi Kepegawaian</h2>
+      <p>Kejaksaan Negeri Kupang — gunakan akun admin bawaan atau klik masuk langsung.</p>
+      <form onsubmit="prosesLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" value="Administrator" required />
+        </div>
+        <div class="form-group">
+          <label for="loginRole">Peran</label>
+          <select id="loginRole">
+            <option value="Admin">Admin</option>
+            <option value="Operator">Operator</option>
+          </select>
+        </div>
+        <button class="btn btn-light" type="submit" style="width:100%;">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="header-row">
+          <div class="brand">
+            <div class="brand-icon">⚖️</div>
+            <div>
+              <h1>Kepegawaian Kantor Kejaksaan Kupang</h1>
+              <p>Kelola data pegawai, bidang, absensi, dan penggajian Kejaksaan Negeri Kupang.</p>
+            </div>
+          </div>
+          <div class="user-actions">
+            <span class="admin-label" id="labelUser">Halo, Administrator (Admin)</span>
+            <button class="btn" type="button" onclick="prosesKeluar()">Keluar</button>
+            <button class="btn btn-light" type="button" onclick="bukaModal()">Tambah pegawai</button>
           </div>
         </div>
-        <div class="user-actions">
-          <span class="admin-label">Halo, Administrator (Admin)</span>
-          <button class="btn" type="button" onclick="bukaPesan('Sesi administrator aktif pada mode tampilan statis.')">Keluar</button>
-          <button class="btn btn-light" type="button" onclick="bukaModal()">Tambah pegawai</button>
+
+        <nav class="nav-pills" aria-label="Menu utama">
+          <button class="nav-btn active" data-tab="dashboard" type="button" onclick="pindahTab('dashboard', this)">Dashboard</button>
+          <button class="nav-btn" data-tab="pegawai" type="button" onclick="pindahTab('pegawai', this)">Pegawai</button>
+          <button class="nav-btn" data-tab="absensi" type="button" onclick="pindahTab('absensi', this)">Absensi</button>
+          <button class="nav-btn" data-tab="penggajian" type="button" onclick="pindahTab('penggajian', this)">Penggajian</button>
+          <button class="nav-btn" data-tab="laporan" type="button" onclick="pindahTab('laporan', this)">Laporan</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="statTotal">55</div>
+          <div class="stat-lbl">Total pegawai</div>
         </div>
-      </div>
-
-      <nav class="nav-pills" aria-label="Menu utama">
-        <button class="nav-btn active" data-tab="dashboard" type="button" onclick="pindahTab('dashboard', this)">Dashboard</button>
-        <button class="nav-btn" data-tab="pegawai" type="button" onclick="pindahTab('pegawai', this)">Pegawai</button>
-        <button class="nav-btn" data-tab="absensi" type="button" onclick="pindahTab('absensi', this)">Absensi</button>
-        <button class="nav-btn" data-tab="penggajian" type="button" onclick="pindahTab('penggajian', this)">Penggajian</button>
-        <button class="nav-btn" data-tab="laporan" type="button" onclick="pindahTab('laporan', this)">Laporan</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-val" id="statTotal">55</div>
-        <div class="stat-lbl">Total pegawai</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statAktif">53</div>
-        <div class="stat-lbl">Pegawai aktif</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statBidang">8</div>
-        <div class="stat-lbl">Bidang</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statHadir">0</div>
-        <div class="stat-lbl">Hadir hari ini</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statGaji">Rp148.400.000</div>
-        <div class="stat-lbl">Gaji pokok pegawai aktif</div>
-      </div>
-    </section>
-
-    <div id="tab-dashboard" class="page-section active">
-      <section class="charts-grid">
-        <div class="panel">
-          <h2>Pegawai aktif per bidang</h2>
-          <div id="chartBidang"></div>
+        <div class="stat-card">
+          <div class="stat-val" id="statAktif">53</div>
+          <div class="stat-lbl">Pegawai aktif</div>
         </div>
-        <div class="panel">
-          <h2>Status kerja pegawai aktif</h2>
-          <div id="chartStatus"></div>
+        <div class="stat-card">
+          <div class="stat-val" id="statBidang">8</div>
+          <div class="stat-lbl">Bidang</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statHadir">0</div>
+          <div class="stat-lbl">Hadir hari ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statGaji">Rp148.400.000</div>
+          <div class="stat-lbl">Gaji pokok pegawai aktif</div>
         </div>
       </section>
 
-      <section class="panel">
-        <h2>Pegawai terbaru</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Nama</th>
-              <th>Jabatan</th>
-              <th>Bidang</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tabelTerbaru"></tbody>
-        </table>
-      </section>
-    </div>
+      <div id="tab-dashboard" class="page-section active">
+        <section class="charts-grid">
+          <div class="panel">
+            <h2>Pegawai aktif per bidang</h2>
+            <div id="chartBidang"></div>
+          </div>
+          <div class="panel">
+            <h2>Status kerja pegawai aktif</h2>
+            <div id="chartStatus"></div>
+          </div>
+        </section>
 
-    <div id="tab-pegawai" class="page-section">
-      <section class="panel">
-        <h2>Daftar Pegawai Kejaksaan Negeri Kupang</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Nama</th>
-              <th>Jabatan</th>
-              <th>Bidang</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tabelSemuaPegawai"></tbody>
-        </table>
-      </section>
-    </div>
+        <section class="panel">
+          <h2>Pegawai terbaru</h2>
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>Jabatan</th><th>Bidang</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tabelTerbaru"></tbody>
+          </table>
+        </section>
+      </div>
 
-    <div id="tab-absensi" class="page-section">
-      <section class="panel">
-        <h2>Rekap Absensi Hari Ini</h2>
-        <p style="color:#cbd5e1; margin:0;">Tercatat <strong>0</strong> pegawai hadir hari ini dari total <strong>53</strong> pegawai aktif.</p>
-      </section>
-    </div>
+      <div id="tab-pegawai" class="page-section">
+        <section class="panel">
+          <h2>Daftar Pegawai Kejaksaan Negeri Kupang</h2>
+          <table>
+            <thead>
+              <tr><th>Nama</th><th>Jabatan</th><th>Bidang</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tabelSemuaPegawai"></tbody>
+          </table>
+        </section>
+      </div>
 
-    <div id="tab-penggajian" class="page-section">
-      <section class="panel">
-        <h2>Ringkasan Penggajian Pegawai Aktif</h2>
-        <p style="color:#cbd5e1; margin:0;">Total estimasi gaji pokok pegawai aktif: <strong>Rp148.400.000</strong>.</p>
-      </section>
-    </div>
+      <div id="tab-absensi" class="page-section">
+        <section class="panel">
+          <h2>Rekap Absensi Hari Ini</h2>
+          <p style="color:#cbd5e1; margin:0;">Tercatat <strong>0</strong> pegawai hadir hari ini dari total <strong>53</strong> pegawai aktif.</p>
+        </section>
+      </div>
 
-    <div id="tab-laporan" class="page-section">
-      <section class="panel">
-        <h2>Laporan Kepegawaian</h2>
-        <p style="color:#cbd5e1; margin:0;">Menampilkan rekapitulasi berdasarkan bidang, status kepegawaian (PNS, PPPK, Honorer), dan data pegawai terbaru.</p>
-      </section>
-    </div>
-  </main>
+      <div id="tab-penggajian" class="page-section">
+        <section class="panel">
+          <h2>Ringkasan Penggajian Pegawai Aktif</h2>
+          <p style="color:#cbd5e1; margin:0;">Total estimasi gaji pokok pegawai aktif: <strong>Rp148.400.000</strong>.</p>
+        </section>
+      </div>
+
+      <div id="tab-laporan" class="page-section">
+        <section class="panel">
+          <h2>Laporan Kepegawaian</h2>
+          <p style="color:#cbd5e1; margin:0;">Menampilkan rekapitulasi berdasarkan bidang, status kepegawaian (PNS, PPPK, Honorer), dan data pegawai terbaru.</p>
+        </section>
+      </div>
+    </main>
+  </div>
 
   <div id="modalTambah" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="judulModal">
     <div class="modal-box">
-      <h3 id="judulModal">Tambah Pegawai</h3>
+      <h3 id="judulModal" style="margin:0 0 14px;">Tambah Pegawai</h3>
       <form onsubmit="simpanPegawai(event)">
         <div class="form-group">
           <label for="inputNama">Nama Lengkap</label>
@@ -442,14 +454,40 @@
       { nama: "Rizal Manu, A.Md.", jabatan: "Pengelola Administrasi", bidang: "Pengamanan", status: "Honorer" }
     ];
 
+    function sinkronSesi() {
+      const sesi = JSON.parse(localStorage.getItem("sesi_kejaksaan_kupang") || "null");
+      const loginScreen = document.getElementById("loginScreen");
+      const appShell = document.getElementById("appShell");
+      if (sesi && sesi.user) {
+        loginScreen.style.display = "none";
+        appShell.classList.add("active");
+        document.getElementById("labelUser").textContent = `Halo, ${sesi.user} (${sesi.role})`;
+      } else {
+        loginScreen.style.display = "flex";
+        appShell.classList.remove("active");
+      }
+    }
+
+    function prosesLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim() || "Administrator";
+      const role = document.getElementById("loginRole").value || "Admin";
+      localStorage.setItem("sesi_kejaksaan_kupang", JSON.stringify({ user, role }));
+      sinkronSesi();
+    }
+
+    function prosesKeluar() {
+      localStorage.removeItem("sesi_kejaksaan_kupang");
+      sinkronSesi();
+    }
+
     function renderBarList(elId, rows) {
       const maks = Math.max(...rows.map(([, n]) => n), 1);
-      const el = document.getElementById(elId);
-      el.innerHTML = rows.map(([nama, jml]) => {
+      document.getElementById(elId).innerHTML = rows.map(([nama, jml]) => {
         const pct = Math.round((jml / maks) * 100);
         return `
           <div class="bar-item">
-            <span class="bar-label">${nama}</span>
+            <span>${nama}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
             <span class="bar-count">${jml}</span>
           </div>
@@ -458,26 +496,12 @@
     }
 
     function renderTabel() {
-      const terbaruRows = pegawaiList.slice(0, 5).map((p) => `
-        <tr>
-          <td>${p.nama}</td>
-          <td>${p.jabatan}</td>
-          <td>${p.bidang}</td>
-          <td>${p.status}</td>
-        </tr>
+      document.getElementById("tabelTerbaru").innerHTML = pegawaiList.slice(0, 5).map((p) => `
+        <tr><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td>${p.status}</td></tr>
       `).join("");
-
-      const semuaRows = pegawaiList.map((p) => `
-        <tr>
-          <td>${p.nama}</td>
-          <td>${p.jabatan}</td>
-          <td>${p.bidang}</td>
-          <td>${p.status}</td>
-        </tr>
+      document.getElementById("tabelSemuaPegawai").innerHTML = pegawaiList.map((p) => `
+        <tr><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td>${p.status}</td></tr>
       `).join("");
-
-      document.getElementById("tabelTerbaru").innerHTML = terbaruRows;
-      document.getElementById("tabelSemuaPegawai").innerHTML = semuaRows;
     }
 
     function pindahTab(tabName, btnEl) {
@@ -516,13 +540,10 @@
       tutupModal();
     }
 
-    function bukaPesan(msg) {
-      alert(msg);
-    }
-
     renderBarList("chartBidang", bidangData);
     renderBarList("chartStatus", statusData);
     renderTabel();
+    sinkronSesi();
   </script>
 </body>
 </html>
