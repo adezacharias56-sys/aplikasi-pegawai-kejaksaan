@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block isi %}
+<form method="post" class="kartu grid">
+  <h2>{{ 'Ubah' if p.id else 'Tambah' }} pegawai</h2>
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <label>Nama lengkap <input name="nama" value="{{ p.nama or '' }}" required></label>
+  <label>NIP (18 digit) <input name="nip" value="{{ p.nip or '' }}" pattern="\d{18}" required></label>
+  <label>Jenis kelamin
+    <select name="jenis_kelamin">
+      <option value="L" {{ 'selected' if p.jenis_kelamin == 'L' }}>Laki-laki</option>
+      <option value="P" {{ 'selected' if p.jenis_kelamin == 'P' }}>Perempuan</option>
+    </select></label>
+  <label>Tempat lahir <input name="tempat_lahir" value="{{ p.tempat_lahir or '' }}"></label>
+  <label>Tanggal lahir <input type="date" name="tanggal_lahir" value="{{ p.tanggal_lahir or '' }}"></label>
+  <label>Jabatan <input name="jabatan" value="{{ p.jabatan or '' }}" required></label>
+  <label>Bidang
+    <select name="bidang">{% for b in daftar_bidang %}<option {{ 'selected' if b == p.bidang }}>{{ b }}</option>{% endfor %}</select></label>
+  <label>Golongan <input name="golongan" value="{{ p.golongan or '' }}" placeholder="mis. III/c"></label>
+  <label>Pendidikan <input name="pendidikan" value="{{ p.pendidikan or '' }}" placeholder="S1"></label>
+  <label>Status
+    <select name="status">{% for s in daftar_status %}<option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}</select></label>
+  <label>Gaji pokok (kosongkan = otomatis dari golongan)
+    <input type="number" name="gaji_pokok" value="{{ p.gaji_pokok or '' }}" min="0"></label>
+  <label>No. HP <input name="no_hp" value="{{ p.no_hp or '' }}"></label>
+  <label><span><input type="checkbox" name="aktif" {{ 'checked' if p.aktif is none or p.aktif }}> Pegawai aktif</span></label>
+  <div class="penuh">
+    <button class="tombol putih">Simpan data</button>
+    <a class="tombol" href="{{ url_for('pegawai_daftar') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

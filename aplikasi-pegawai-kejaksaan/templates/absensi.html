@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block isi %}
+<form method="post" class="kartu">
+  <h2>Absensi {{ hari.strftime('%d/%m/%Y') }}</h2>
+  <p class="redup">{{ ada|length }} dari {{ pegawai|length }} pegawai aktif sudah dicatat.</p>
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <div class="gulir"><table>
+    <thead><tr><th>Nama</th><th>Jabatan</th><th>Bidang</th><th>Kehadiran</th></tr></thead>
+    <tbody>{% for p in pegawai %}
+      <tr><td>{{ p.nama }}</td><td>{{ p.jabatan }}</td><td>{{ p.bidang }}</td>
+        <td><select name="s_{{ p.id }}" aria-label="Kehadiran {{ p.nama }}">
+          <option value="">Belum dicatat</option>
+          {% for s in pilihan %}<option {{ 'selected' if ada[p.id] and ada[p.id].status == s }}>{{ s }}</option>{% endfor %}
+        </select></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <p><button class="tombol putih">Simpan absensi</button></p>
+</form>
+{% endblock %}

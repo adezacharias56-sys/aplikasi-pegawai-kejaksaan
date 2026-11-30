@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ "Tambah Pegawai" if mode == "tambah" else "Edit Pegawai" }} — Kantor Kejaksaan{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h2 style="margin-bottom: 16px; font-size: 1.1rem;">
+    {{ "Tambah Data Pegawai Baru" if mode == "tambah" else "Ubah Data Pegawai" }}
+  </h2>
+
+  <form method="post">
+    <div class="form-grid">
+      <div class="field">
+        <label for="nip">NIP</label>
+        <input id="nip" name="nip" type="text" required value="{{ pegawai.nip if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="nama_lengkap">Nama Lengkap</label>
+        <input id="nama_lengkap" name="nama_lengkap" type="text" required value="{{ pegawai.nama_lengkap if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="jabatan">Jabatan</label>
+        <input id="jabatan" name="jabatan" type="text" required value="{{ pegawai.jabatan if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="golongan">Pangkat / Golongan</label>
+        <input id="golongan" name="golongan" type="text" required value="{{ pegawai.golongan if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="bidang">Bidang / Seksi</label>
+        <input id="bidang" name="bidang" type="text" required value="{{ pegawai.bidang if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="status_pegawai">Status Kepegawaian</label>
+        {% set sp = pegawai.status_pegawai if pegawai else "PNS" %}
+        <select id="status_pegawai" name="status_pegawai">
+          <option value="PNS" {% if sp == "PNS" %}selected{% endif %}>PNS</option>
+          <option value="PPPK" {% if sp == "PPPK" %}selected{% endif %}>PPPK</option>
+          <option value="CPNS" {% if sp == "CPNS" %}selected{% endif %}>CPNS</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="status_aktif">Status Penugasan</label>
+        {% set sa = pegawai.status_aktif if pegawai else "Aktif" %}
+        <select id="status_aktif" name="status_aktif">
+          <option value="Aktif" {% if sa == "Aktif" %}selected{% endif %}>Aktif</option>
+          <option value="Cuti" {% if sa == "Cuti" %}selected{% endif %}>Cuti</option>
+          <option value="Tugas Belajar" {% if sa == "Tugas Belajar" %}selected{% endif %}>Tugas Belajar</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tmt">TMT (YYYY-MM-DD)</label>
+        <input id="tmt" name="tmt" type="date" required value="{{ pegawai.tmt if pegawai else '2026-01-01' }}">
+      </div>
+
+      <div class="field">
+        <label for="no_hp">No. HP / WhatsApp</label>
+        <input id="no_hp" name="no_hp" type="text" required value="{{ pegawai.no_hp if pegawai else '' }}">
+      </div>
+
+      <div class="field">
+        <label for="email">Email Dinas</label>
+        <input id="email" name="email" type="email" required value="{{ pegawai.email if pegawai else '' }}">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">
+        {{ "Simpan Pegawai" if mode == "tambah" else "Simpan Perubahan" }}
+      </button>
+      <a class="btn" href="{{ url_for('index') }}">Batal</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
