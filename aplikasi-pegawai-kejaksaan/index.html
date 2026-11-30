@@ -353,7 +353,7 @@
   <div id="loginScreen" class="login-wrap">
     <div class="login-card">
       <h2>Login Aplikasi Kepegawaian</h2>
-      <p>Kejaksaan Negeri Kupang — silakan login terlebih dahulu sebelum mengakses sistem.</p>
+      <p>Kejaksaan Negeri Kupang — masukkan username dan password untuk masuk ke sistem.</p>
       <form id="formLogin">
         <div class="form-group">
           <label for="loginUser">Username</label>
@@ -361,7 +361,7 @@
         </div>
         <div class="form-group">
           <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" placeholder="Masukkan password" required />
+          <input id="loginPass" type="password" placeholder="Masukkan password (contoh: 123456)" required />
         </div>
         <div class="form-group">
           <label for="loginRole">Peran</label>
@@ -384,7 +384,7 @@
             <div class="brand-icon">⚖️</div>
             <div>
               <h1>Kepegawaian Kantor Kejaksaan Kupang</h1>
-              <p>Kelola data pegawai, bidang, absensi, dan penggajian Kejaksaan Negeri Kupang.</p>
+              <p>Kelola data pegawai, bidang, absensi, penggajian, dan laporan Kejaksaan Negeri Kupang.</p>
             </div>
           </div>
           <div class="user-actions">
@@ -551,6 +551,9 @@
       "Sekretariat"
     ];
 
+    const STORAGE_PEGAWAI = "pegawai_kejaksaan_kupang_final_2026";
+    const STORAGE_SESI = "sesi_kejaksaan_kupang_final_2026";
+
     function formatRupiah(angka) {
       return "Rp" + Number(angka || 0).toLocaleString("id-ID");
     }
@@ -647,18 +650,18 @@
       } catch (err) {}
     }
 
-    let pegawaiList = bacaStorage("pegawai_kejaksaan_kupang_lengkap_v1", defaultPegawai);
+    let pegawaiList = bacaStorage(STORAGE_PEGAWAI, defaultPegawai);
     if (!Array.isArray(pegawaiList) || pegawaiList.length < 55) {
       pegawaiList = [...defaultPegawai];
-      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
+      tulisStorage(STORAGE_PEGAWAI, pegawaiList);
     }
 
     function sinkronSesi() {
-      const sesi = sesiAktif || bacaStorage("sesi_kejaksaan_kupang_v1", null);
+      const sesi = sesiAktif || bacaStorage(STORAGE_SESI, null);
       const loginScreen = document.getElementById("loginScreen");
       const appShell = document.getElementById("appShell");
       if (!loginScreen || !appShell) return;
-      if (sesi && sesi.user && sesi.loggedIn) {
+      if (sesi && sesi.user && sesi.loggedIn === true) {
         loginScreen.style.display = "none";
         appShell.classList.add("active");
         const label = document.getElementById("labelUser");
@@ -682,20 +685,20 @@
       const role = roleEl ? roleEl.value : "Admin";
 
       if (!user || !pass) {
-        if (errEl) errEl.textContent = "Username dan password wajib diisi untuk login.";
+        if (errEl) errEl.textContent = "Username dan password wajib diisi sebelum masuk.";
         return;
       }
 
       if (errEl) errEl.textContent = "";
       sesiAktif = { user, role, loggedIn: true };
-      tulisStorage("sesi_kejaksaan_kupang_v1", sesiAktif);
+      tulisStorage(STORAGE_SESI, sesiAktif);
       if (passEl) passEl.value = "";
       sinkronSesi();
     }
 
     function prosesKeluar() {
       sesiAktif = null;
-      try { window.localStorage.removeItem("sesi_kejaksaan_kupang_v1"); } catch (err) {}
+      try { window.localStorage.removeItem(STORAGE_SESI); } catch (err) {}
       sinkronSesi();
     }
 
@@ -733,7 +736,7 @@
       const nextStatus = urutan[(urutan.indexOf(item.absensi) + 1) % urutan.length];
       item.absensi = nextStatus;
       item.jamMasuk = nextStatus === "Hadir" ? "07:30" : "-";
-      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
+      tulisStorage(STORAGE_PEGAWAI, pegawaiList);
       renderSemua();
     }
 
@@ -889,7 +892,7 @@
         tunjangan: g.tunjangan
       });
 
-      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
+      tulisStorage(STORAGE_PEGAWAI, pegawaiList);
       renderSemua();
       const formEl = document.getElementById("formTambahPegawai");
       if (formEl) formEl.reset();
