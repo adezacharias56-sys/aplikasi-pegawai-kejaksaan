@@ -26,7 +26,7 @@
     }
     .login-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: linear-gradient(180deg, #163378 0%, #10265c 100%);
       border: 1px solid #284b9e;
       border-radius: 12px;
@@ -110,8 +110,8 @@
       border: 1px solid #355cb8;
       background: #1a377d;
       color: #ffffff;
-      padding: 11px 16px;
-      min-height: 42px;
+      padding: 10px 15px;
+      min-height: 40px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
@@ -123,6 +123,11 @@
     }
     .btn:hover, .btn:active {
       background: #24479c;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      min-height: 32px;
+      font-size: 12px;
     }
     .btn-light {
       background: #eef4ff;
@@ -179,7 +184,7 @@
       padding: 18px 20px;
     }
     .stat-val {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -204,8 +209,32 @@
       margin-bottom: 18px;
     }
     .panel h2 {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 18px;
+    }
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .summary-row { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+    }
+    .mini-box {
+      background: #09183d;
+      border: 1px solid #284999;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .mini-box .lbl {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+    .mini-box .num {
+      font-size: 18px;
+      font-weight: 700;
     }
     .bar-item {
       display: grid;
@@ -251,6 +280,15 @@
     }
     th {
       color: #93c5fd;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #1a377d;
+      border: 1px solid #355cb8;
     }
     .page-section {
       display: none;
@@ -314,12 +352,16 @@
 <body>
   <div id="loginScreen" class="login-wrap">
     <div class="login-card">
-      <h2>Masuk Aplikasi Kepegawaian</h2>
-      <p>Kejaksaan Negeri Kupang — ketuk tombol masuk untuk membuka dashboard.</p>
+      <h2>Login Aplikasi Kepegawaian</h2>
+      <p>Kejaksaan Negeri Kupang — silakan login terlebih dahulu sebelum mengakses sistem.</p>
       <form id="formLogin">
         <div class="form-group">
           <label for="loginUser">Username</label>
           <input id="loginUser" type="text" value="Administrator" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Masukkan password" required />
         </div>
         <div class="form-group">
           <label for="loginRole">Peran</label>
@@ -328,7 +370,8 @@
             <option value="Operator">Operator</option>
           </select>
         </div>
-        <button id="btnMasuk" class="btn btn-light" type="button" style="width:100%;">Masuk ke Dashboard</button>
+        <div id="pesanErrorLogin" class="notif-error"></div>
+        <button id="btnMasuk" class="btn btn-light" type="submit" style="width:100%;">Login ke Sistem</button>
       </form>
     </div>
   </div>
@@ -364,10 +407,10 @@
     <main class="container">
       <section class="stats-grid">
         <div class="stat-card"><div class="stat-val" id="statTotal">55</div><div class="stat-lbl">Total pegawai</div></div>
-        <div class="stat-card"><div class="stat-val" id="statAktif">53</div><div class="stat-lbl">Pegawai aktif</div></div>
+        <div class="stat-card"><div class="stat-val" id="statAktif">55</div><div class="stat-lbl">Pegawai aktif</div></div>
         <div class="stat-card"><div class="stat-val" id="statBidang">8</div><div class="stat-lbl">Bidang</div></div>
         <div class="stat-card"><div class="stat-val" id="statHadir">0</div><div class="stat-lbl">Hadir hari ini</div></div>
-        <div class="stat-card"><div class="stat-val" id="statGaji">Rp148.400.000</div><div class="stat-lbl">Gaji pokok pegawai aktif</div></div>
+        <div class="stat-card"><div class="stat-val" id="statGaji">Rp0</div><div class="stat-lbl">Gaji pokok pegawai aktif</div></div>
       </section>
 
       <div id="tab-dashboard" class="page-section active">
@@ -400,22 +443,55 @@
 
       <div id="tab-absensi" class="page-section">
         <section class="panel">
-          <h2>Rekap Absensi Hari Ini</h2>
-          <p style="color:#cbd5e1; margin:0;">Tercatat <strong>0</strong> pegawai hadir hari ini dari total <strong>53</strong> pegawai aktif.</p>
+          <h2>Data Absensi Pegawai Hari Ini</h2>
+          <div class="summary-row">
+            <div class="mini-box"><div class="lbl">Hadir</div><div class="num" id="absHadir">0</div></div>
+            <div class="mini-box"><div class="lbl">Izin</div><div class="num" id="absIzin">0</div></div>
+            <div class="mini-box"><div class="lbl">Sakit</div><div class="num" id="absSakit">0</div></div>
+            <div class="mini-box"><div class="lbl">Alpha</div><div class="num" id="absAlpha">0</div></div>
+          </div>
+          <div class="gulir">
+            <table>
+              <thead><tr><th>No</th><th>Nama</th><th>Bidang</th><th>Jam Masuk</th><th>Status Absensi</th><th>Ubah</th></tr></thead>
+              <tbody id="tabelAbsensi"></tbody>
+            </table>
+          </div>
         </section>
       </div>
 
       <div id="tab-penggajian" class="page-section">
         <section class="panel">
-          <h2>Ringkasan Penggajian Pegawai Aktif</h2>
-          <p style="color:#cbd5e1; margin:0;">Total estimasi gaji pokok pegawai aktif: <strong>Rp148.400.000</strong>.</p>
+          <h2>Data Penggajian Pegawai</h2>
+          <div class="summary-row">
+            <div class="mini-box"><div class="lbl">Total Gaji Pokok</div><div class="num" id="gajiPokokTotal">Rp0</div></div>
+            <div class="mini-box"><div class="lbl">Total Tunjangan</div><div class="num" id="gajiTunjanganTotal">Rp0</div></div>
+            <div class="mini-box"><div class="lbl">Total Dibayarkan</div><div class="num" id="gajiBersihTotal">Rp0</div></div>
+            <div class="mini-box"><div class="lbl">Periode</div><div class="num">Des 2026</div></div>
+          </div>
+          <div class="gulir">
+            <table>
+              <thead><tr><th>No</th><th>Nama</th><th>Status</th><th>Gaji Pokok</th><th>Tunjangan</th><th>Total Gaji</th></tr></thead>
+              <tbody id="tabelPenggajian"></tbody>
+            </table>
+          </div>
         </section>
       </div>
 
       <div id="tab-laporan" class="page-section">
         <section class="panel">
-          <h2>Laporan Kepegawaian</h2>
-          <p style="color:#cbd5e1; margin:0;">Menampilkan rekapitulasi <strong>55</strong> pegawai berdasarkan bidang, status kepegawaian (PNS, PPPK, Honorer), dan data pegawai terbaru.</p>
+          <h2>Laporan Rekapitulasi Kepegawaian, Absensi & Penggajian</h2>
+          <div class="summary-row">
+            <div class="mini-box"><div class="lbl">Jumlah Pegawai</div><div class="num" id="lapTotalPegawai">55</div></div>
+            <div class="mini-box"><div class="lbl">Tingkat Kehadiran</div><div class="num" id="lapPersenHadir">0%</div></div>
+            <div class="mini-box"><div class="lbl">Total Gaji Pokok</div><div class="num" id="lapGajiPokok">Rp0</div></div>
+            <div class="mini-box"><div class="lbl">Total Penggajian</div><div class="num" id="lapTotalGaji">Rp0</div></div>
+          </div>
+          <div class="gulir">
+            <table>
+              <thead><tr><th>Bidang</th><th>Jumlah Pegawai</th><th>Hadir</th><th>Estimasi Gaji Bidang</th></tr></thead>
+              <tbody id="tabelLaporanBidang"></tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>
@@ -464,27 +540,42 @@
   </div>
 
   <script>
-    const bidangData = [
-      ["Pembinaan", 12],
-      ["Tindak Pidana Khusus", 9],
-      ["Tindak Pidana Umum", 8],
-      ["Pengamanan", 7],
-      ["Pemulihan Aset dan Barang Bukti", 6],
-      ["Perdata dan TUN", 5],
-      ["Intelijen", 2],
-      ["Sekretariat", 2]
-    ];
-    const statusData = [
-      ["PNS", 23],
-      ["PPPK", 18],
-      ["Honorer", 12]
+    const bidangList = [
+      "Pembinaan",
+      "Tindak Pidana Khusus",
+      "Tindak Pidana Umum",
+      "Pengamanan",
+      "Pemulihan Aset dan Barang Bukti",
+      "Perdata dan TUN",
+      "Intelijen",
+      "Sekretariat"
     ];
 
+    function formatRupiah(angka) {
+      return "Rp" + Number(angka || 0).toLocaleString("id-ID");
+    }
+
+    function hitungGajiDasar(status, idx) {
+      if (status === "PNS") {
+        const pokok = 3450000 + ((idx % 5) * 180000);
+        const tunjangan = 1350000 + ((idx % 4) * 150000);
+        return { pokok, tunjangan };
+      }
+      if (status === "PPPK") {
+        const pokok = 3100000 + ((idx % 4) * 150000);
+        const tunjangan = 1050000 + ((idx % 3) * 120000);
+        return { pokok, tunjangan };
+      }
+      const pokok = 2150000 + ((idx % 3) * 100000);
+      const tunjangan = 650000 + ((idx % 3) * 75000);
+      return { pokok, tunjangan };
+    }
+
     function buatData55Pegawai() {
-      const daftar = [
-        { nama: "Yohanes Bessie, S.H.", jabatan: "Jaksa Fungsional", bidang: "Tindak Pidana Umum", status: "PNS" },
-        { nama: "Maria Seran, S.Kom.", jabatan: "Analis SDM Aparatur", bidang: "Pembinaan", status: "PPPK" },
-        { nama: "Rizal Manu, A.Md.", jabatan: "Pengelola Administrasi", bidang: "Pengamanan", status: "Honorer" }
+      const awal = [
+        { nama: "Yohanes Bessie, S.H.", jabatan: "Jaksa Fungsional", bidang: "Tindak Pidana Umum", status: "PNS", absensi: "Hadir", jamMasuk: "07:28" },
+        { nama: "Maria Seran, S.Kom.", jabatan: "Analis SDM Aparatur", bidang: "Pembinaan", status: "PPPK", absensi: "Hadir", jamMasuk: "07:35" },
+        { nama: "Rizal Manu, A.Md.", jabatan: "Pengelola Administrasi", bidang: "Pengamanan", status: "Honorer", absensi: "Izin", jamMasuk: "-" }
       ];
       const namaDepan = [
         "Agustinus", "Beatrix", "Cornelis", "Diana", "Emanuel", "Fransiska",
@@ -507,28 +598,33 @@
         "Staf Tata Usaha",
         "Analis Perkara"
       ];
-      const bidangList = [
-        "Pembinaan",
-        "Tindak Pidana Khusus",
-        "Tindak Pidana Umum",
-        "Pengamanan",
-        "Pemulihan Aset dan Barang Bukti",
-        "Perdata dan TUN",
-        "Intelijen",
-        "Sekretariat"
-      ];
       const statusList = ["PNS", "PPPK", "Honorer"];
+      const absList = ["Hadir", "Hadir", "Hadir", "Hadir", "Sakit", "Izin", "Alpha"];
 
-      for (let i = 0; i < 52; i++) {
-        const depan = namaDepan[i % namaDepan.length];
-        const belakang = namaBelakang[(i * 3 + 1) % namaBelakang.length];
-        const gelar = i % 2 === 0 ? ", S.H." : ", A.Md.";
-        daftar.push({
-          nama: `${depan} ${belakang}${gelar}`,
-          jabatan: jabatanList[i % jabatanList.length],
-          bidang: bidangList[i % bidangList.length],
-          status: statusList[i % statusList.length]
-        });
+      const daftar = [];
+      for (let i = 0; i < 55; i++) {
+        if (i < awal.length) {
+          const g = hitungGajiDasar(awal[i].status, i);
+          daftar.push({ ...awal[i], gajiPokok: g.pokok, tunjangan: g.tunjangan });
+        } else {
+          const depan = namaDepan[i % namaDepan.length];
+          const belakang = namaBelakang[(i * 3 + 1) % namaBelakang.length];
+          const gelar = i % 2 === 0 ? ", S.H." : ", A.Md.";
+          const status = statusList[i % statusList.length];
+          const abs = absList[i % absList.length];
+          const jam = abs === "Hadir" ? `07:${String(25 + (i % 25)).padStart(2, "0")}` : "-";
+          const g = hitungGajiDasar(status, i);
+          daftar.push({
+            nama: `${depan} ${belakang}${gelar}`,
+            jabatan: jabatanList[i % jabatanList.length],
+            bidang: bidangList[i % bidangList.length],
+            status,
+            absensi: abs,
+            jamMasuk: jam,
+            gajiPokok: g.pokok,
+            tunjangan: g.tunjangan
+          });
+        }
       }
       return daftar;
     }
@@ -551,22 +647,23 @@
       } catch (err) {}
     }
 
-    let pegawaiList = bacaStorage("pegawai_kejaksaan_kupang_55", defaultPegawai);
+    let pegawaiList = bacaStorage("pegawai_kejaksaan_kupang_lengkap_v1", defaultPegawai);
     if (!Array.isArray(pegawaiList) || pegawaiList.length < 55) {
       pegawaiList = [...defaultPegawai];
-      tulisStorage("pegawai_kejaksaan_kupang_55", pegawaiList);
+      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
     }
 
     function sinkronSesi() {
-      const sesi = sesiAktif || bacaStorage("sesi_kejaksaan_kupang", null);
+      const sesi = sesiAktif || bacaStorage("sesi_kejaksaan_kupang_v1", null);
       const loginScreen = document.getElementById("loginScreen");
       const appShell = document.getElementById("appShell");
       if (!loginScreen || !appShell) return;
-      if (sesi && sesi.user) {
+      if (sesi && sesi.user && sesi.loggedIn) {
         loginScreen.style.display = "none";
         appShell.classList.add("active");
         const label = document.getElementById("labelUser");
         if (label) label.textContent = `Halo, ${sesi.user} (${sesi.role})`;
+        renderSemua();
       } else {
         loginScreen.style.display = "flex";
         appShell.classList.remove("active");
@@ -576,18 +673,29 @@
     function prosesLogin(e) {
       if (e && e.preventDefault) e.preventDefault();
       const userEl = document.getElementById("loginUser");
+      const passEl = document.getElementById("loginPass");
       const roleEl = document.getElementById("loginRole");
-      sesiAktif = {
-        user: (userEl && userEl.value.trim()) || "Administrator",
-        role: (roleEl && roleEl.value) || "Admin"
-      };
-      tulisStorage("sesi_kejaksaan_kupang", sesiAktif);
+      const errEl = document.getElementById("pesanErrorLogin");
+
+      const user = userEl ? userEl.value.trim() : "";
+      const pass = passEl ? passEl.value.trim() : "";
+      const role = roleEl ? roleEl.value : "Admin";
+
+      if (!user || !pass) {
+        if (errEl) errEl.textContent = "Username dan password wajib diisi untuk login.";
+        return;
+      }
+
+      if (errEl) errEl.textContent = "";
+      sesiAktif = { user, role, loggedIn: true };
+      tulisStorage("sesi_kejaksaan_kupang_v1", sesiAktif);
+      if (passEl) passEl.value = "";
       sinkronSesi();
     }
 
     function prosesKeluar() {
       sesiAktif = null;
-      try { window.localStorage.removeItem("sesi_kejaksaan_kupang"); } catch (err) {}
+      try { window.localStorage.removeItem("sesi_kejaksaan_kupang_v1"); } catch (err) {}
       sinkronSesi();
     }
 
@@ -600,9 +708,7 @@
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tabName);
       });
-      if (tabName === "pegawai") {
-        renderTabel();
-      }
+      renderSemua();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -618,6 +724,17 @@
       if (errEl) errEl.textContent = "";
       const modal = document.getElementById("modalTambah");
       if (modal) modal.classList.remove("open");
+    }
+
+    function ubahAbsensi(idx) {
+      const urutan = ["Hadir", "Izin", "Sakit", "Alpha"];
+      const item = pegawaiList[idx];
+      if (!item) return;
+      const nextStatus = urutan[(urutan.indexOf(item.absensi) + 1) % urutan.length];
+      item.absensi = nextStatus;
+      item.jamMasuk = nextStatus === "Hadir" ? "07:30" : "-";
+      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
+      renderSemua();
     }
 
     function renderBarList(elId, rows) {
@@ -636,24 +753,109 @@
       }).join("");
     }
 
-    function renderTabel() {
+    function renderSemua() {
+      const totalPegawai = pegawaiList.length;
+      const hadirCount = pegawaiList.filter((p) => p.absensi === "Hadir").length;
+      const izinCount = pegawaiList.filter((p) => p.absensi === "Izin").length;
+      const sakitCount = pegawaiList.filter((p) => p.absensi === "Sakit").length;
+      const alphaCount = pegawaiList.filter((p) => p.absensi === "Alpha").length;
+
+      const totalPokok = pegawaiList.reduce((acc, p) => acc + Number(p.gajiPokok || 0), 0);
+      const totalTunjangan = pegawaiList.reduce((acc, p) => acc + Number(p.tunjangan || 0), 0);
+      const totalGaji = totalPokok + totalTunjangan;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("statTotal", totalPegawai);
+      setText("statAktif", totalPegawai);
+      setText("statBidang", bidangList.length);
+      setText("statHadir", hadirCount);
+      setText("statGaji", formatRupiah(totalPokok));
+      setText("jumlahDaftarPegawai", totalPegawai);
+
+      const bidangRows = bidangList.map((b) => [b, pegawaiList.filter((p) => p.bidang === b).length]);
+      const statusRows = ["PNS", "PPPK", "Honorer"].map((s) => [s, pegawaiList.filter((p) => p.status === s).length]);
+      renderBarList("chartBidang", bidangRows);
+      renderBarList("chartStatus", statusRows);
+
       const terbaruEl = document.getElementById("tabelTerbaru");
-      const semuaEl = document.getElementById("tabelSemuaPegawai");
-      const jumlahEl = document.getElementById("jumlahDaftarPegawai");
-      const totalEl = document.getElementById("statTotal");
-
-      if (jumlahEl) jumlahEl.textContent = pegawaiList.length;
-      if (totalEl) totalEl.textContent = pegawaiList.length;
-
       if (terbaruEl) {
         terbaruEl.innerHTML = pegawaiList.slice(0, 5).map((p) => `
-          <tr><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td>${p.status}</td></tr>
+          <tr><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td><span class="badge">${p.status}</span></td></tr>
         `).join("");
       }
+
+      const semuaEl = document.getElementById("tabelSemuaPegawai");
       if (semuaEl) {
         semuaEl.innerHTML = pegawaiList.map((p, idx) => `
-          <tr><td>${idx + 1}</td><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td>${p.status}</td></tr>
+          <tr><td>${idx + 1}</td><td>${p.nama}</td><td>${p.jabatan}</td><td>${p.bidang}</td><td><span class="badge">${p.status}</span></td></tr>
         `).join("");
+      }
+
+      setText("absHadir", hadirCount);
+      setText("absIzin", izinCount);
+      setText("absSakit", sakitCount);
+      setText("absAlpha", alphaCount);
+
+      const absEl = document.getElementById("tabelAbsensi");
+      if (absEl) {
+        absEl.innerHTML = pegawaiList.map((p, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${p.nama}</td>
+            <td>${p.bidang}</td>
+            <td>${p.jamMasuk}</td>
+            <td><span class="badge">${p.absensi}</span></td>
+            <td><button class="btn btn-sm" type="button" onclick="ubahAbsensi(${idx})">Ganti</button></td>
+          </tr>
+        `).join("");
+      }
+
+      setText("gajiPokokTotal", formatRupiah(totalPokok));
+      setText("gajiTunjanganTotal", formatRupiah(totalTunjangan));
+      setText("gajiBersihTotal", formatRupiah(totalGaji));
+
+      const gajiEl = document.getElementById("tabelPenggajian");
+      if (gajiEl) {
+        gajiEl.innerHTML = pegawaiList.map((p, idx) => {
+          const subtotal = Number(p.gajiPokok || 0) + Number(p.tunjangan || 0);
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${p.nama}</td>
+              <td><span class="badge">${p.status}</span></td>
+              <td>${formatRupiah(p.gajiPokok)}</td>
+              <td>${formatRupiah(p.tunjangan)}</td>
+              <td><strong>${formatRupiah(subtotal)}</strong></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const persenHadir = totalPegawai > 0 ? Math.round((hadirCount / totalPegawai) * 100) : 0;
+      setText("lapTotalPegawai", totalPegawai);
+      setText("lapPersenHadir", `${persenHadir}%`);
+      setText("lapGajiPokok", formatRupiah(totalPokok));
+      setText("lapTotalGaji", formatRupiah(totalGaji));
+
+      const lapBidangEl = document.getElementById("tabelLaporanBidang");
+      if (lapBidangEl) {
+        lapBidangEl.innerHTML = bidangList.map((b) => {
+          const anggota = pegawaiList.filter((p) => p.bidang === b);
+          const hadirBidang = anggota.filter((p) => p.absensi === "Hadir").length;
+          const gajiBidang = anggota.reduce((sum, p) => sum + Number(p.gajiPokok || 0) + Number(p.tunjangan || 0), 0);
+          return `
+            <tr>
+              <td>${b}</td>
+              <td>${anggota.length}</td>
+              <td>${hadirBidang}</td>
+              <td><strong>${formatRupiah(gajiBidang)}</strong></td>
+            </tr>
+          `;
+        }).join("");
       }
     }
 
@@ -675,13 +877,20 @@
         return;
       }
 
-      pegawaiList.unshift({ nama, jabatan, bidang, status });
-      tulisStorage("pegawai_kejaksaan_kupang_55", pegawaiList);
+      const g = hitungGajiDasar(status, pegawaiList.length);
+      pegawaiList.unshift({
+        nama,
+        jabatan,
+        bidang,
+        status,
+        absensi: "Hadir",
+        jamMasuk: "07:30",
+        gajiPokok: g.pokok,
+        tunjangan: g.tunjangan
+      });
 
-      const aktifEl = document.getElementById("statAktif");
-      if (aktifEl) aktifEl.textContent = Number(aktifEl.textContent || 0) + 1;
-
-      renderTabel();
+      tulisStorage("pegawai_kejaksaan_kupang_lengkap_v1", pegawaiList);
+      renderSemua();
       const formEl = document.getElementById("formTambahPegawai");
       if (formEl) formEl.reset();
       tutupModal();
@@ -702,22 +911,16 @@
     }
 
     function ikatAksi() {
-      pasangTombol(document.getElementById("btnMasuk"), prosesLogin);
-
       const formLogin = document.getElementById("formLogin");
-      if (formLogin) {
-        formLogin.addEventListener("submit", prosesLogin);
-      }
-
+      if (formLogin) formLogin.addEventListener("submit", prosesLogin);
+      pasangTombol(document.getElementById("btnMasuk"), prosesLogin);
       pasangTombol(document.getElementById("btnKeluar"), prosesKeluar);
       pasangTombol(document.getElementById("btnTambahPegawai"), bukaModal);
       pasangTombol(document.getElementById("btnBatalModal"), tutupModal);
       pasangTombol(document.getElementById("btnSimpanPegawai"), simpanPegawai);
 
       const formTambah = document.getElementById("formTambahPegawai");
-      if (formTambah) {
-        formTambah.addEventListener("submit", simpanPegawai);
-      }
+      if (formTambah) formTambah.addEventListener("submit", simpanPegawai);
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         pasangTombol(btn, function () {
@@ -727,9 +930,6 @@
     }
 
     ikatAksi();
-    renderBarList("chartBidang", bidangData);
-    renderBarList("chartStatus", statusData);
-    renderTabel();
     sinkronSesi();
   </script>
 </body>
