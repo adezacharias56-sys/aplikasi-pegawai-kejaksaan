@@ -1,37 +1,40 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}SIMPEG Kantor Kejaksaan{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepegawaian Kantor Kejaksaan Kupang</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Sistem Informasi Kepegawaian — Kantor Kejaksaan</h1>
-        <p>Manajemen Data Pegawai, Jabatan, Bidang & Status Kepegawaian</p>
-      </div>
-      <div class="actions">
-        <a class="btn" href="{{ url_for('index') }}">Daftar Pegawai</a>
-        <a class="btn btn-primary" href="{{ url_for('tambah_pegawai') }}">+ Tambah Pegawai</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="flash {{ category }}">{{ message }}</div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
-
-    {% block content %}{% endblock %}
-  </main>
-
-  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<div class="wadah">
+{% if pengguna %}
+<header class="kepala">
+  <div>
+    <h1>⚖️ Kepegawaian Kantor Kejaksaan Kupang</h1>
+    <p>Kelola data pegawai, bidang, absensi, dan penggajian Kejaksaan Negeri Kupang.</p>
+  </div>
+  <div class="aksi">
+    <span>Halo, {{ pengguna.nama }} ({{ pengguna.peran }})</span>
+    <form method="post" action="{{ url_for('keluar') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <button class="tombol">Keluar</button>
+    </form>
+    <a class="tombol putih" href="{{ url_for('pegawai_form') }}">Tambah pegawai</a>
+  </div>
+</header>
+{% set menu = [("Dashboard","dasbor"),("Pegawai","pegawai_daftar"),("Absensi","absensi"),("Penggajian","penggajian"),("Laporan","laporan")] %}
+<nav class="menu">
+  {% for nama, ep in menu %}
+    <a href="{{ url_for(ep) }}" class="{{ 'aktif' if request.endpoint.startswith(ep.split('_')[0]) }}">{{ nama }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% for kat, pesan in get_flashed_messages(with_categories=true) %}
+  <p class="flash {{ kat }}">{{ pesan }}</p>
+{% endfor %}
+{% block isi %}{% endblock %}
+</div>
 </body>
 </html>

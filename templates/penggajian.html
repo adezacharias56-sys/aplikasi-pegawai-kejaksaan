@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="kartu">
+  <h2>Gaji pokok pegawai aktif</h2>
+  <p class="redup">Total per bulan: <b>{{ total|rupiah }}</b>. Angka gaji adalah contoh untuk demo.</p>
+  <div class="gulir"><table>
+    <thead><tr><th>Nama</th><th>Jabatan</th><th>Gol.</th><th>Status</th><th>Gaji pokok</th></tr></thead>
+    <tbody>{% for p in pegawai %}
+      <tr><td>{{ p.nama }}</td><td>{{ p.jabatan }}</td><td>{{ p.golongan }}</td><td>{{ p.status }}</td><td>{{ p.gaji_pokok|rupiah }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

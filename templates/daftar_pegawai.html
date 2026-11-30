@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="kartu">
+  <form class="cari" method="get">
+    <input name="q" value="{{ q }}" placeholder="Cari nama, NIP, atau jabatan">
+    <select name="bidang">
+      <option value="">Semua bidang</option>
+      {% for b in daftar_bidang %}<option {{ 'selected' if b == bidang }}>{{ b }}</option>{% endfor %}
+    </select>
+    <button class="tombol">Cari</button>
+  </form>
+  <div class="gulir"><table>
+    <thead><tr><th>Nama</th><th>NIP</th><th>Jabatan</th><th>Bidang</th><th>Gol.</th><th>Status</th><th>Aktif</th><th></th></tr></thead>
+    <tbody>
+    {% for p in data.items %}
+      <tr>
+        <td>{{ p.nama }}</td><td>{{ p.nip }}</td><td>{{ p.jabatan }}</td><td>{{ p.bidang }}</td>
+        <td>{{ p.golongan }}</td><td>{{ p.status }}</td>
+        <td><span class="lencana {{ 'ok' if p.aktif else 'tidak' }}">{{ 'Aktif' if p.aktif else 'Nonaktif' }}</span></td>
+        <td class="act">
+          <a href="{{ url_for('pegawai_form', id=p.id) }}">Ubah</a>
+          <form method="post" action="{{ url_for('pegawai_hapus', id=p.id) }}" onsubmit="return confirm('Hapus {{ p.nama }}?')">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <button class="hapus">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8">Tidak ada pegawai yang cocok. Ubah kata kunci atau pilih bidang lain.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <nav class="pager">
+    {% if data.has_prev %}<a href="?page={{ data.prev_num }}&q={{ q }}&bidang={{ bidang }}">Sebelumnya</a>{% endif %}
+    <span>Halaman {{ data.page }} dari {{ data.pages or 1 }}</span>
+    {% if data.has_next %}<a href="?page={{ data.next_num }}&q={{ q }}&bidang={{ bidang }}">Berikutnya</a>{% endif %}
+  </nav>
+</section>
+{% endblock %}

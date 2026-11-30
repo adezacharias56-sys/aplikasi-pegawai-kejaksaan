@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block isi %}
+<form method="post" class="kartu masuk">
+  <h1>⚖️ Masuk</h1>
+  <p class="redup">Sistem Kepegawaian Kantor Kejaksaan Kupang</p>
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <label>Username <input name="username" required autofocus></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button class="tombol putih">Masuk</button>
+</form>
+{% endblock %}

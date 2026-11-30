@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block isi %}
+{% macro tabel(judul, baris) %}
+<section class="kartu">
+  <h2>{{ judul }}</h2>
+  <div class="gulir"><table>
+    <thead><tr><th>{{ judul.split(' ')[-1]|capitalize }}</th><th>Total</th><th>Aktif</th><th>Gaji pokok aktif</th></tr></thead>
+    <tbody>{% for nama, total, aktif, gaji in baris %}
+      <tr><td>{{ nama }}</td><td>{{ total }}</td><td>{{ aktif }}</td><td>{{ gaji|rupiah }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endmacro %}
+<section class="kartu">
+  <h2>Absensi hari ini</h2>
+  <p>{% for s in ['Hadir','Izin','Sakit','Alpa'] %}{{ s }}: <b>{{ absen.get(s, 0) }}</b>&nbsp;&nbsp;{% endfor %}</p>
+  <a class="tombol putih" href="{{ url_for('laporan_csv') }}">Unduh data pegawai (CSV)</a>
+</section>
+{{ tabel('Rekap per bidang', bidang) }}
+{{ tabel('Rekap per golongan', golongan) }}
+{{ tabel('Rekap per status', status) }}
+{% endblock %}
