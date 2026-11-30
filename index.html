@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="statistik">
+  <div class="kartu"><b>{{ total }}</b><span>Total pegawai</span></div>
+  <div class="kartu"><b>{{ aktif }}</b><span>Pegawai aktif</span></div>
+  <div class="kartu"><b>{{ jml_bidang }}</b><span>Bidang</span></div>
+  <div class="kartu"><b>{{ hadir }}</b><span>Hadir hari ini</span></div>
+  <div class="kartu"><b>{{ gaji|rupiah }}</b><span>Gaji pokok pegawai aktif</span></div>
+</section>
+
+<section class="dua">
+  <div class="kartu">
+    <h2>Pegawai aktif per bidang</h2>
+    {% for nama, jml in per_bidang %}
+    <div class="baris"><span>{{ nama }}</span>
+      <div class="bar"><i data-lebar="{{ (jml / maks_bidang * 100)|round|int }}"></i></div><b>{{ jml }}</b></div>
+    {% endfor %}
+  </div>
+  <div class="kartu">
+    <h2>Status kerja pegawai aktif</h2>
+    {% for nama, jml in per_status %}
+    <div class="baris"><span>{{ nama }}</span>
+      <div class="bar"><i data-lebar="{{ (jml / maks_status * 100)|round|int }}"></i></div><b>{{ jml }}</b></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="kartu">
+  <h2>Pegawai terbaru</h2>
+  <div class="gulir"><table>
+    <thead><tr><th>Nama</th><th>Jabatan</th><th>Bidang</th><th>Status</th></tr></thead>
+    <tbody>{% for p in terbaru %}
+      <tr><td>{{ p.nama }}</td><td>{{ p.jabatan }}</td><td>{{ p.bidang }}</td><td>{{ p.status }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}
